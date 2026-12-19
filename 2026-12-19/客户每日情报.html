@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户每日情报｜2026-12-19</title>
+<style>
+
+:root{--bg:#eeefeb;--paper:#fff;--ink:#17231f;--sub:#667085;--line:#d9dfdc;--green:#087f5b;--blue:#2563eb;--amber:#b54708;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(1580px,calc(100% - 36px));margin:auto;padding:20px 0 56px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;padding:26px 28px;border-radius:18px;background:linear-gradient(128deg,#102b25,#205044);color:#f8f5ed;box-shadow:0 24px 60px rgba(16,43,37,.2)}
+.kicker{margin:0 0 6px;color:#a8dcc3;font-size:11px;font-weight:800;letter-spacing:.16em}
+.hero h1{margin:0;font-size:32px}
+.hero p{margin:8px 0 0;color:#d9e8e0}
+.summary{display:grid;grid-template-columns:repeat(5,110px);gap:8px}
+.metric{padding:13px 12px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff14}
+.metric strong{display:block;font-size:23px;color:#fff}
+.metric span{font-size:11px;color:#d9e8e0}
+.brief,.toolbar,.footer,.panel{margin:16px 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#ffffffc9}
+.brief{display:flex;gap:18px;align-items:flex-start}
+.brief-label{color:#0a6d52;font-size:11px;font-weight:850;letter-spacing:.12em;flex:0 0 92px;padding-top:3px}
+.brief p{margin:0 0 8px;color:#3f514a;font-size:13px}
+.brief p:last-child{margin-bottom:0}
+.toolbar{position:sticky;top:10px;z-index:2}
+.search{width:100%;height:38px;border:1px solid #d5ddd9;border-radius:10px;padding:0 12px;font:inherit}
+.cov{width:100%;border-collapse:collapse;font-size:13px}
+.cov th,.cov td{padding:8px 10px;border-bottom:1px solid #e7ece9;text-align:left;vertical-align:top}
+.cov th{font-size:11px;color:#667085;font-weight:700;background:#f7f9f8}
+.cov tr:last-child td{border-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden;box-shadow:0 12px 32px rgba(30,50,43,.055)}
+.card-head{display:flex;justify-content:space-between;gap:10px;padding:19px 20px;border-bottom:1px solid var(--line);align-items:flex-start}
+.rank{display:inline-flex;padding:1px 7px;border-radius:7px;background:#e3f0ea;color:#0a6d52;font-size:12px;font-weight:800}
+.card h2{margin:4px 0 0;font-size:17px}
+.kind{font-size:10px;color:#6c7973}
+.section{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:16px 20px;border-bottom:1px solid #eef1f4}
+.section:last-child{border-bottom:0}
+.section-title{font-size:12px;font-weight:800;color:#43534c}
+.section-title i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--blue)}
+.hr i{background:var(--amber)}
+.jobs i{background:var(--green)}
+.content{font-size:13px;color:#344054}
+.content p{margin:0 0 10px}
+.content p:last-child{margin-bottom:0}
+.none{color:#98a2b3}
+.item{margin:0 0 14px;padding-bottom:12px;border-bottom:1px dashed #edf0f3}
+.item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.item h3{margin:0 0 6px;font-size:14px;font-weight:700;color:#17231f}
+.meta{margin:0 0 6px;color:#667085;font-size:12px}
+.tag{display:inline-flex;align-items:center;margin:0 6px 4px 0;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700}
+.tag-entity{background:#dcfae6;color:#067647}
+.tag-group{background:#e0eaff;color:#1d4ed8}
+.tag-sub{background:#f2f4f7;color:#475467}
+.tag-supp{background:#fffaeb;color:#b54708}
+.tag-caveat{background:#fee4e2;color:#b42318}
+.src{font-size:12px}
+.src a{color:#2563eb;text-decoration:none;word-break:break-all}
+.src a:hover{text-decoration:underline}
+.note{margin-top:4px!important;color:#667085;font-size:12px}
+.spec{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px;color:#7a4d0a}
+.status{display:inline-flex;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.ok{background:#dcfae6;color:#067647}
+.failed{background:#fef0c7;color:#93370d}
+.none-st{background:#f2f4f7;color:#667085}
+.footer{font-size:12px;color:var(--sub)}
+.footer p{margin:0 0 6px}
+.footer p:last-child{margin:0}
+h2.block{margin:20px 0 0;font-size:16px}
+@media(max-width:980px){.hero,.grid{grid-template-columns:1fr}.summary{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:620px){.wrap{width:calc(100% - 16px)}.hero{padding:19px}.summary{grid-template-columns:1fr 1fr}.section{grid-template-columns:1fr}.brief{flex-direction:column;gap:8px}}
+@media print{body{background:#fff}.wrap{width:auto;margin:0;padding:0}.toolbar,.search{display:none!important}.hero{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.grid{grid-template-columns:1fr}.card,.panel,.brief,.footer{break-inside:avoid;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+</style>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">CLIENT DAILY INTELLIGENCE · V3</p>
+      <h1>客户每日情报｜2026-12-19</h1>
+      <p>采集时点：2026-12-19 上午（北京时间，10:14 开始，补充核查约 10:24 结束）。对照上一期本地日报 2026-12-18。主窗口为 12-18 上午采集结束（约 10:12）之后至今日上午采集时点，并以过去 24 小时为重点；近七日重要且往期日报未收录的事项单独标注为补充。今日为周六。本地历史日报目录中 11-26 至 12-18 的日报文件存在。</p>
+    </div>
+    <div class="summary">
+      <div class="metric"><strong>17</strong><span>覆盖客户</span></div>
+      <div class="metric"><strong>2</strong><span>发现新增</span></div>
+      <div class="metric"><strong>15</strong><span>未发现相关新增</span></div>
+      <div class="metric"><strong>0</strong><span>采集失败</span></div>
+      <div class="metric"><strong>—</strong><span>职位渠道未采集</span></div>
+    </div>
+  </header>
+
+<section class="brief">
+  <div class="brief-label">今日要点</div>
+  <div>
+    <p>结论先行：本期窗口（12 月 18 日上午约 10:12 至 12 月 19 日上午）17 家客户中有 2 家发现新增，15 家已检索未发现相关新增，0 家覆盖状态为“采集失败”，0 家为“证据不足”：市场监管总局 12-18 17:00 公告附加限制性条件批准美团收购北京麦芽田网络科技有限公司股权，美团新闻中心同日发布遵守公告（美团口径，未点名北京三快在线科技有限公司）；希尔顿集团发布大理那山那海酒店·希尔顿格芮精选启幕新闻稿（美通社 12-18 12:00；集团层面，未点名希尔顿酒店管理（上海）有限公司）。其余 15 家的官方列表或公告与上一期一致，或仅有已排除的其他主体、全球层面、营销、行情和演讲类信息。远景 12-16 机构间 REITs 上市因往期接口漏收，作为近七日补充列出，不计入新增。伊顿、中铁建工官网及 AESC 官网新闻仍无法读取，相关“未发现”不覆盖这些官方渠道。</p>
+    <p><b>值得先看：</b><b>北京三快在线科技有限公司</b>相关（美团口径）：<a href="https://www.samr.gov.cn/fldys/tzgg/ftj/art/2026/art_fa9234cc5526497cb8bb079dee014107.html" target="_blank" rel="noopener">市场监管总局 12-18 公告</a>附加限制性条件批准美团收购北京麦芽田股权，条件包括双方人事、业务等独立，保持麦芽田核心团队规模，建立数据隔离防火墙，保障劳动者权益等；<a href="https://www.meituan.com/news/NN26121530300139X" target="_blank" rel="noopener">美团 12-18 公告</a>表示将严格遵守并履行承诺。<b>希尔顿酒店管理（上海）有限公司</b>相关（集团层面）：<a href="https://www.prnasia.com/story/561154-1.shtml" target="_blank" rel="noopener">美通社 12-18 新闻稿</a>宣布大理那山那海酒店·希尔顿格芮精选开门迎客，为该品牌首入云南；项目在云南，与上海管理公司无直接关联。</p>
+    <p>跟踪事项：IDCC2026 伊顿专场签约继续待核（12-18 三篇 IDCC 论坛报道仍未提及签约）；皓元 12-29 临时股东会仍为日程提醒；鹰角商业秘密案 12-15 开庭后仍未见公开报道；“中铁极地”正文仍未核实；中银金科综合客服外包项目仍未见结果公告；欧加隆并入太阳制药后仍未见新的中国区组织或人员信息；希尔顿与深坑酒店运营事项仍未见官方公告；远景动力宜昌项目设计服务采购（12-18，地方平台公司）待核。</p>
+    <p>采集缺口：伊顿中国官网新闻稿列表、首页及全球新闻稿列表仍返回 403；中铁建工官网 box 直连（含重试）仍失败；博柏利集团官网返回 403；AESC 官网首页和新闻页为前端空壳；鹰角官网首页为前端空壳；宁波华翔官网为前端脚本页面；SEC EDGAR 捷普申报列表返回 403；“中铁极地”微信文章仍为验证页；仲利国际子站检索结果页仍返回 502；中微官网和《终末地》公告页首次返回 522，重试成功；中银金融科技官网栏目页本身返回异常，但其数据文件已读取并与上期一致。这些缺口不能写成“暂无新闻”。本期仅在本地生成文件，未发布网站，未修改仓库、未对外发送消息。</p>
+  </div>
+</section>
+
+<section class="toolbar"><input class="search" id="q" type="search" placeholder="搜索客户名称"></section>
+
+<section class="panel">
+  <h2 class="block" style="margin-top:0">17家覆盖表</h2>
+  <p class="note" style="margin:4px 0 10px">“发现新增”包含需分层标注的集团、子公司、产品、媒体或补充事项，不代表均可直接写成客户法律主体新闻。失败不得写成“暂无新闻”。</p>
+  <table class="cov">
+    <thead>
+      <tr><th style="width:42px">#</th><th>客户法律主体</th><th style="width:260px">覆盖状态</th><th>本期要点</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>仲利国际融资租赁有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>官网两个新闻列表与上期一致；中租-KY 12-18 子公司售船公告属其他主体，已排除。</td></tr>
+      <tr><td>2</td><td>思爱普（中国）有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>SAP 中国新闻稿最新仍为 12-15；全球 12-18 文章和旧合作快讯已排除。</td></tr>
+      <tr><td>3</td><td>伊顿（中国）投资有限公司</td><td><span class="status none-st">已检索未发现相关新增；官网采集失败</span></td><td>12-18 三篇 IDCC 论坛报道未提签约，签约继续待核。官网仍 403。</td></tr>
+      <tr><td>4</td><td>北京三快在线科技有限公司</td><td><span class="status ok">发现新增（美团口径监管审批与公司公告）</span></td><td>市场监管总局 12-18 附条件批准美团收购北京麦芽田；美团 12-18 发布遵守公告。未点名名单主体。</td></tr>
+      <tr><td>5</td><td>欧加隆（上海）医药科技有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>官网及媒体页与上期一致；未见新的中国区组织或人员信息。</td></tr>
+      <tr><td>6</td><td>中铁建工集团有限公司</td><td><span class="status none-st">已检索未发现相关新增；官网采集失败</span></td><td>苏州平台无中铁建工相关新项目；“中铁极地”正文仍未核实。官网仍无法打开。</td></tr>
+      <tr><td>7</td><td>中微半导体设备（上海）股份有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>官网最新仍为上期收录的 12-17 绿色工厂新闻；公告无变化。</td></tr>
+      <tr><td>8</td><td>希尔顿酒店管理（上海）有限公司</td><td><span class="status ok">发现新增（集团层面开业新闻稿）</span></td><td>大理那山那海酒店·希尔顿格芮精选启幕（美通社 12-18 12:00）。未点名上海管理公司。</td></tr>
+      <tr><td>9</td><td>三菱日联银行（中国）有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>上海信息披露页与上期一致，无新条目。</td></tr>
+      <tr><td>10</td><td>博柏利（上海）贸易有限公司</td><td><span class="status none-st">已检索未发现相关新增；集团官网受限</span></td><td>品牌资讯页无新条目；12-18 典藏展报道属品牌营销，已排除。集团官网 403。</td></tr>
+      <tr><td>11</td><td>捷普科技（上海）有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>集团新闻稿最新仍为 12-16 季度业绩稿。</td></tr>
+      <tr><td>12</td><td>远景动力技术（江苏）有限公司</td><td><span class="status none-st">已检索未发现相关新增（含近七日补充）；AESC 官网新闻无法读取</span></td><td>12-16 中信远景机构间 REITs 上市作补充（远景能源层面）；宜昌项目设计服务采购作待核补充。</td></tr>
+      <tr><td>13</td><td>上海皓元医药股份有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>公告与上期一致；12-29 临时股东会为日程提醒。</td></tr>
+      <tr><td>14</td><td>宁波华翔电子股份有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>公告与上期一致；董秘问答无新回复。</td></tr>
+      <tr><td>15</td><td>上海至纯洁净系统科技股份有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>公告最新仍为 12-17 担保公告；12-18 涨停报道属行情，已排除。</td></tr>
+      <tr><td>16</td><td>上海鹰角网络科技有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>游戏官网列表与上期一致；董骁年会发言实录已排除。</td></tr>
+      <tr><td>17</td><td>中银金融科技有限公司</td><td><span class="status none-st">已检索未发现相关新增</span></td><td>官网集团动态数据与上期一致；综合客服外包项目仍未见结果公告。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="grid">
+<article class="card" data-name="仲利国际融资租赁有限公司">
+<header class="card-head"><div><span class="rank">#1</span><h2>仲利国际融资租赁有限公司</h2></div><span class="kind">前十大 · 已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>仲利国际官网“公司新闻”和“控股新闻”列表本期与上一期（2026-12-18）保存的页面一致，没有新条目；上期已排除的 12-17 万州中学公益捐赠稿仍在列表中。</p>
+    <p>已排除：公开资讯观测站中租-KY（5871）重大讯息列表新增 115/12/18 16:51《代子公司Chailease Glory Co., Ltd.公告處分一艘散裝船》，内容为该子公司以售后回租方式出售一艘散装船，金额 3,540 万美元。主体是台湾母公司中租控股旗下的另一家子公司，与仲利国际融资租赁有限公司不是同一主体，属资产交易，不涉及经营组织或人事变化。</p>
+    <p>已排除：新浪财经 12-19 07:51 的仲利国际诉讼开庭排期稿，为 AI 转写的排期信息，沿用往期口径不计入。</p>
+    <p>仲利国际子站检索结果页本期访问仍返回 HTTP 502，无法确认内容。</p>
+    <p class="src">来源：<a href="https://www.chailease.com.cn/company-news" target="_blank" rel="noopener">仲利国际官网｜公司新闻</a>；<a href="https://www.chailease.com.cn/holdings-news" target="_blank" rel="noopener">仲利国际官网｜控股新闻</a>；<a href="https://mopsov.twse.com.tw/mops/web/ajax_t05st01" target="_blank" rel="noopener">公开资讯观测站｜中租-KY 重大讯息列表</a>；<a href="https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E4%B8%AD%E7%A7%9F-ky%E4%BB%A3%E5%AD%90%E5%85%AC%E5%8F%B8chailease-glory-co-090350548.html" target="_blank" rel="noopener">Yahoo股市｜中租-KY代子公司处分散装船公告转载（已排除）</a></p>
+    <p class="src">无法读取：<a href="https://www.bizloan-chailease.com.cn/news/company-news/66" target="_blank" rel="noopener">仲利国际子站｜公司新闻页 /66（HTTP 502）</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>官网新闻列表与上期一致；母公司新增的子公司售船公告属其他主体。</p>
+    <div class="spec"><b>推测（非事实）：</b>没有新依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；可沿用此前建议，以 12-14 发布的两项人力资源荣誉为话题，了解 AI 在 HR 流程中的应用和人才培养计划。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="思爱普（中国）有限公司">
+<header class="card-head"><div><span class="rank">#2</span><h2>思爱普（中国）有限公司</h2></div><span class="kind">前十大 · 已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>SAP 中国资讯中心新闻稿列表、RSS 和中国活动页本期与上一期保存的内容一致，最新新闻稿仍为往期已收录的 12-15《SAP ERP 私有云正式上线阿里云，满足企业灵活上云需求》。</p>
+    <p>已排除：SAP 全球新闻中心 RSS 新增 12-18 20:15（北京时间）《The AI-Powered Future of Sales Performance Management》，属全球层面的产品与观点文章，未涉及中国组织或人员变化。</p>
+    <p>已排除：GMT Eight 页面日期为 2026-12-19 的 Qwen Office 与 SAP China 合作快讯，正文描述的是 9 月 23 日的事项，属旧事重发。</p>
+    <p class="src">来源：<a href="https://news.sap.cn/type/%E6%96%B0%E9%97%BB%E7%A8%BF/" target="_blank" rel="noopener">SAP中国资讯中心｜新闻稿列表</a>；<a href="https://news.sap.cn/feed/" target="_blank" rel="noopener">SAP中国资讯中心｜RSS</a>；<a href="https://news.sap.com/feed/" target="_blank" rel="noopener">SAP News Center｜RSS</a>；<a href="https://events.sap.cn/" target="_blank" rel="noopener">SAP中国｜活动</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>本窗口没有 SAP 中国新的官方新闻稿，也没有组织、管理层或招聘信息。</p>
+    <div class="spec"><b>推测（非事实）：</b>没有新依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；如沿用此前话题，可引用 SAP 中国 12-15 的 ERP 私有云上线阿里云官方新闻稿，主体仍写 SAP，不写成名单法律主体自身的公告。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="伊顿（中国）投资有限公司">
+<header class="card-head"><div><span class="rank">#3</span><h2>伊顿（中国）投资有限公司</h2></div><span class="kind">已检索未发现相关新增；官网采集失败</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>跟踪（签约）：中国IDC圈新闻首页 12-18 新增三篇 IDCC2026 论坛报道（AIDC 能源基础设施论坛 18:34、国产超节点论坛 10:22、GW 级圆桌实录 09:56），本期已打开正文，均未出现“签约”字样，“伊顿”仅出现在侧栏的“伊顿专场前瞻”链接中。71t 转载的专场会后综述页本期复核仍未提签约。IDCC2026 伊顿电源专场签约是否完成仍无法确认，继续只作待核。</p>
+    <p>采集失败：伊顿中国官网中英文新闻稿列表、中文首页本期仍返回 HTTP 403（Access Denied），伊顿全球新闻稿列表也返回 403。官方渠道打不开，官网层面不能写成“暂无新闻”。</p>
+    <p class="src">来源：<a href="https://news.idcquan.com/news/208833.shtml" target="_blank" rel="noopener">中国IDC圈｜IDCC2026 AIDC 能源基础设施论坛（2026-12-18，未提签约）</a>；<a href="https://news.idcquan.com/news/208822.shtml" target="_blank" rel="noopener">中国IDC圈｜IDCC2026 国产超节点论坛（2026-12-18，未提签约）</a>；<a href="https://news.idcquan.com/news/208821.shtml" target="_blank" rel="noopener">中国IDC圈｜IDCC2026 GW 级圆桌实录（2026-12-18，未提签约）</a>；<a href="https://www.71t.com/news/detail/article/166" target="_blank" rel="noopener">转载页｜IDCC 2026伊顿电源专场会后综述（未提签约）</a>；<a href="https://news.idcquan.com/" target="_blank" rel="noopener">中国IDC圈｜新闻首页</a></p>
+    <p class="src">无法读取：<a href="https://www.eaton.com.cn/cn/zh-cn/company/news-insights/news-releases.html" target="_blank" rel="noopener">伊顿中国官网｜新闻稿列表（HTTP 403）</a>；<a href="https://www.eaton.com.cn/" target="_blank" rel="noopener">伊顿中国官网｜首页（HTTP 403）</a>；<a href="https://www.eaton.com/us/en-us/company/news-insights/news-releases.html" target="_blank" rel="noopener">伊顿全球｜新闻稿列表（HTTP 403）</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有新的 IDCC 签约信息；12-18 的 IDCC 论坛报道仍未提及签约。中国官网仍无法打开。</p>
+    <div class="spec"><b>推测（非事实）：</b>没有新依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；数据中心供电、800V 直流标准仍可作为行业话题，引用时注明主体是伊顿电源（上海）有限公司或伊顿关键电源业务。签约尚未得到会后报道确认，引用前需再核实。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="北京三快在线科技有限公司">
+<header class="card-head"><div><span class="rank">#4</span><h2>北京三快在线科技有限公司</h2></div><span class="kind">前十大 · 发现新增（美团口径监管审批与公司公告；未点名北京三快在线科技有限公司）</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p><div class="item"><h3>市场监管总局附加限制性条件批准美团收购北京麦芽田网络科技有限公司股权，美团发布公告表示遵守</h3><p class="meta"><span class="tag tag-group">美团口径</span> <span class="tag tag-caveat">未点名名单主体</span> 发布日期：市场监管总局公告 2026-12-18 17:00（落款 2026-12-17）；美团新闻中心《公告》2026-12-18　事件日期：审查决定落款 2026-12-17</p><p>美团新闻中心本期在首位新增 2026-12-18《公告》，标题为“继续秉持开放合作的理念，与行业各方一道，助力行业健康有序发展。”公告称，美团将严格遵守市场监管总局《关于附加限制性条件批准美团收购北京麦芽田网络科技有限公司股权案反垄断审查决定的公告》，认真履行各项承诺，确保交易依法合规推进。上一期保存的新闻中心最新仍为 12-14 打击恶意差评稿。</p><p>市场监管总局公告称，此项集中未达到申报标准，但有证据证明具有或可能具有排除、限制竞争效果，总局于 2025-12-29 要求美团依法申报；总局认为该集中对中国境内配送聚合平台服务市场可能具有排除、限制竞争效果。附加的限制性条件包括：保持美团和麦芽田相互独立（含管理、财务、人事、业务等独立）；保持麦芽田市场竞争力，保持核心团队规模；双方建立数据和信息隔离防火墙；公平、无歧视对待商户和第三方即时配送服务商等；保障劳动者合法权益；如被认定违反承诺，总局有权要求 6 个月内剥离。集中双方每季度向总局报告履行情况。</p><p>主体说明：公告中的收购方写作“美团”，总局公告提到交易由子公司成都众亨源商贸有限公司完成；相关材料均未点名北京三快在线科技有限公司，不能自动等同于名单主体。媒体跟进：每经网 12-18 18:03、第一财经 12-18 19:19（第一财经原文链接未能从保存页面确认，未列出）。美团投关公告列表和东方财富港股公告列表与上一期一致。</p><p class="src"><a href="https://www.meituan.com/news/NN26121530300139X" target="_blank" rel="noopener">美团新闻中心｜公告（2026-12-18）</a>；<a href="https://www.samr.gov.cn/fldys/tzgg/ftj/art/2026/art_fa9234cc5526497cb8bb079dee014107.html" target="_blank" rel="noopener">市场监管总局｜附加限制性条件批准公告（2026-12-18 17:00）</a>；<a href="https://www.nbd.com.cn/articles/2026-12-18/4682005.html" target="_blank" rel="noopener">每经网｜跟进报道（2026-12-18 18:03）</a>；<a href="https://www.meituan.com/news" target="_blank" rel="noopener">美团｜新闻中心</a>；<a href="https://www.meituan.com/investor/announcement" target="_blank" rel="noopener">美团｜投资者关系公告</a></p></div></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>美团口径出现监管附条件批准收购的决定和公司公告，限制性条件涉及人事独立、核心团队规模和劳动者权益保障；没有点名北京三快在线科技有限公司的单独公告。</p>
+    <div class="spec"><b>推测（非事实）：</b>推测：附条件批准后的整合期，双方需保持人事独立并维持麦芽田核心团队规模，可能带来合规、组织边界方面的安排；但这是监管要求和美团口径信息，不能据此推断名单主体的招聘或人员变化。</div>
+    <p><b>跟进切入点：</b>可以该监管决定为背景，开放式了解客户在合规、组织协同和人才保留方面的关注点；引用时注明是美团及监管口径，避免评论反垄断结论或骑手权益等敏感话题。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="欧加隆（上海）医药科技有限公司">
+<header class="card-head"><div><span class="rank">#5</span><h2>欧加隆（上海）医药科技有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>欧加隆中国官网新闻稿列表、Organon 全球媒体页和太阳制药媒体页本期均与上一期保存的页面一致，最新仍为往期已收录的 2026-12-11 收购完成相关稿件。</p>
+    <p>跟踪：仍未见新的中国区组织架构、人员安排或员工安置的官方信息。相关信息均为“欧加隆中国”或太阳制药口径，未出现名单主体全称。</p>
+    <p class="src">来源：<a href="https://www.organonchina.com.cn/144.html" target="_blank" rel="noopener">欧加隆中国｜新闻稿列表</a>；<a href="https://www.organon.com/media/" target="_blank" rel="noopener">Organon｜Media（全球）</a>；<a href="https://sunpharma.com/media/" target="_blank" rel="noopener">太阳制药｜Media</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有新的官方中国区组织或人员信息。</p>
+    <div class="spec"><b>推测（非事实）：</b>整合推进过程中组织安排是否调整尚无公开信息，不能据此判断招聘或人员变化。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；如客户主动谈及整合，可了解中国区整合节奏和团队安排。避免主动提及裁员等敏感判断。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="中铁建工集团有限公司">
+<header class="card-head"><div><span class="rank">#6</span><h2>中铁建工集团有限公司</h2></div><span class="kind">已检索未发现相关新增；官网采集失败</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>苏州市公共资源交易平台本期新增 12-18 的条目，其中没有中铁建工相关项目；上一期收录的苏州 DCS-TJ-SG01 标段中标结果（12-16）没有后续新进展。</p>
+    <p>待核（“中铁极地”）：中国中铁报电子版本期可打开；“中铁极地”微信文章仍为验证页，正文未核实，继续只作待核。</p>
+    <p>官网：本期 box 直连 www.crceg.cn（HTTP、HTTPS，含重试）仍失败（无响应），本期仍未能读取官网新闻列表，官网层面不能写成“暂无新闻”。</p>
+    <p class="src">来源：<a href="https://ggzy.suzhou.gov.cn/jyxx/003001/003001008/tradeInfo.html" target="_blank" rel="noopener">苏州市公共资源交易平台｜中标结果公告列表（建设工程）</a>；<a href="https://ggzy.suzhou.gov.cn/jyxx/003001/003001026/tradeInfo.html" target="_blank" rel="noopener">苏州市公共资源交易平台｜中标人公示列表</a>；<a href="https://crec.joyhua.cn/" target="_blank" rel="noopener">中国中铁报电子版</a></p>
+    <p class="src">无法读取：<a href="http://www.crceg.cn/" target="_blank" rel="noopener">中铁建工集团官网 www.crceg.cn（box 直连失败）</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有新的中标、经营或人事信息；官网本期仍无法读取。</p>
+    <div class="spec"><b>推测（非事实）：</b>苏州项目中标后通常进入项目部组建和进场准备阶段，但本期没有新的人员信息，不能据此推断招聘规模。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；仍可沿用苏州 DCS-TJ-SG01 中标结果作为祝贺性由头，了解项目进场节奏、项目部组建和人才培养安排。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="中微半导体设备（上海）股份有限公司">
+<header class="card-head"><div><span class="rank">#7</span><h2>中微半导体设备（上海）股份有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>中微官网首页本期首次请求返回 HTTP 522，重试后成功；首页“新闻活动”最新仍为上一期已收录的 2026-12-17《绿色工厂+2！中微公司两地工厂入选2026年度绿色制造名单》，没有更新的官网新闻。东方财富公告接口和新浪财经公告列表的公告条目与上一期一致，最新仍为 12-11 限售股上市流通公告。</p>
+    <p>日程：上一期提到的部分限售股上市流通日 2026-12-18 已过，本期没有新的相关公告。</p>
+    <p class="src">来源：<a href="https://www.amec-inc.com/" target="_blank" rel="noopener">中微公司官网</a>；<a href="https://www.amec-inc.com/news/739.html" target="_blank" rel="noopener">中微公司官网｜绿色工厂新闻（2026-12-17，上期已收录）</a>；<a href="https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&amp;page_size=20&amp;page_index=1&amp;ann_type=A&amp;client_source=web&amp;stock_list=688012" target="_blank" rel="noopener">东方财富｜中微公司公告接口</a>；<a href="https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/688012.phtml" target="_blank" rel="noopener">新浪财经｜中微公司公告列表</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有新的官网新闻或公告，没有招聘或组织信息。</p>
+    <div class="spec"><b>推测（非事实）：</b>没有依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>如需轻松的沟通由头，仍可祝贺上海金桥、南昌基地获评省级“绿色工厂”，开放式了解绿色制造推进中的人才培养安排。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="希尔顿酒店管理（上海）有限公司">
+<header class="card-head"><div><span class="rank">#8</span><h2>希尔顿酒店管理（上海）有限公司</h2></div><span class="kind">发现新增（集团层面开业新闻稿；未点名上海管理公司）</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p><div class="item"><h3>大理那山那海酒店，希尔顿格芮精选启幕，希尔顿格芮精选品牌首入云南</h3><p class="meta"><span class="tag tag-group">集团层面</span> <span class="tag tag-caveat">未点名名单主体</span> 发布日期：美通社 2026-12-18 12:00（北京）；希尔顿集团中国资讯中心列表标注 2026-12-16　事件日期：新闻稿称“今日宣布”开业（2026-12-18）</p><p>希尔顿集团中国资讯中心首页和“全部资讯”列表本期首位新增《苍山洱海间再添生活方式新地标，希尔顿格芮精选品牌首入云南》，列表标注 2026-12-16。美通社同稿发布时间为 2026-12-18 12:00，稿内标注“大理 2026年12月18日”，晚于上一期采集结束（12-18 约 10:12），按美通社发布时间判断为窗口内发布。</p><p>新闻稿称，希尔顿集团宣布大理那山那海酒店·希尔顿格芮精选开门迎客，酒店位于大理市湾桥镇那山那海文旅小镇，共 65 间客房与套房。稿件提到酒店总经理吴骥，以及希尔顿集团大中华区及蒙古西区运营副总裁孙晓峰的表态；这两位是酒店和集团区域层面的既有职务表述，不是新的人事任免公告。</p><p>上一期收录的集团 12-17 大中华区布局新闻稿曾把该酒店列为“近期将开业”项目，本期为开业消息。稿件未出现“上海”，未点名希尔顿酒店管理（上海）有限公司。</p><p class="src"><a href="https://www.prnasia.com/story/561154-1.shtml" target="_blank" rel="noopener">美通社｜大理那山那海酒店，希尔顿格芮精选启幕（2026-12-18 12:00）</a>；<a href="https://news.hilton.com.cn/news/s/rs4uz8oUf1xVo3dB" target="_blank" rel="noopener">希尔顿集团中国资讯中心｜同稿（列表标注 2026-12-16）</a>；<a href="https://news.hilton.com.cn/news/index" target="_blank" rel="noopener">希尔顿集团中国资讯中心</a>；<a href="https://news.hilton.com.cn/news/coll" target="_blank" rel="noopener">希尔顿集团中国资讯中心｜全部资讯</a></p></div></p>
+    <p>跟踪（深坑酒店）：上海佘山世茂深坑酒店交由希尔顿运营事项本期仍未见希尔顿或世茂的官方公告、最终品牌确认或人员安排信息。</p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>集团层面发布大理酒店开业新闻稿；深坑酒店交接事项没有新的官方进展。</p>
+    <div class="spec"><b>推测（非事实）：</b>开业酒店已完成团队组建，单店开业新闻不代表名单主体或上海项目的人员变化；云南项目与上海管理公司的关系没有公开信息。</div>
+    <p><b>跟进切入点：</b>本期新增以云南项目为主，不宜作为上海客户的主要由头；仍可以集团 12-17 大中华区布局新闻稿为背景，开放式了解上海新签约、筹开项目（如上海静安嘉悦里、上海御桥格芮精选）的开业筹备和团队组建节奏，引用时注明是希尔顿集团口径。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="三菱日联银行（中国）有限公司">
+<header class="card-head"><div><span class="rank">#9</span><h2>三菱日联银行（中国）有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>三菱日联银行上海页面（含中国法人信息披露）和 MUFG 亚太公告列表本期与上一期保存的页面一致，没有新条目。三菱日联银行（中国）官方公众号的第三方归档列表与上一期一致，没有新文章；该归档可能有更新延迟，仅作辅助参考。</p>
+    <p class="src">来源：<a href="https://www.bk.mufg.jp/global/globalnetwork/asiaoceania/shanghai.html" target="_blank" rel="noopener">MUFG｜上海（含三菱日联银行（中国）信息披露）</a>；<a href="https://www.bk.mufg.jp/global/globalnetwork/asiapacific/anncts/index.html" target="_blank" rel="noopener">MUFG｜APAC Announcements</a>；<a href="https://www.jintiankansha.com/column/qCErfIsSZk" target="_blank" rel="noopener">第三方归档｜三菱日联银行 中国 公众号文章列表</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>信息披露页没有新条目。</p>
+    <div class="spec"><b>推测（非事实）：</b>没有依据推断人事变化。</div>
+    <p><b>跟进切入点：</b>本期没有新由头。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="博柏利（上海）贸易有限公司">
+<header class="card-head"><div><span class="rank">#10</span><h2>博柏利（上海）贸易有限公司</h2></div><span class="kind">已检索未发现相关新增；集团官网受限</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>burberry.cn 品牌资讯页本期与上一期相比只有节日促销横幅变化，未见带日期的新条目。Investegate 上 Burberry Group RNS 列表没有新公告，页面变化仅为侧栏。</p>
+    <p>已排除：新浪财经 12-18 22:10 转中国青年报，报道东华大学与博柏利合作设计的风衣在 170 周年上海典藏展展出，属品牌营销和校企合作活动，未点名博柏利（上海）贸易有限公司。</p>
+    <p>采集受限：burberryplc.com 新闻页本期返回 HTTP 403，集团官网新闻列表仍无法核对。</p>
+    <p class="src">来源：<a href="https://www.burberry.cn/c/news/" target="_blank" rel="noopener">博柏利中国｜品牌资讯</a>；<a href="https://www.investegate.co.uk/company/BRBY" target="_blank" rel="noopener">Investegate｜Burberry Group RNS 公告</a>；<a href="https://finance.sina.com.cn/jjxw/2026-12-18/doc-inkeqkak0656553.shtml" target="_blank" rel="noopener">新浪财经｜170 周年上海典藏展报道（2026-12-18 22:10，已排除）</a></p>
+    <p class="src">无法读取：<a href="https://www.burberryplc.com/en/news.html" target="_blank" rel="noopener">Burberry plc｜News（HTTP 403）</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有点名上海贸易公司的新企业新闻，也没有人事信息。</p>
+    <div class="spec"><b>推测（非事实）：</b>展览等品牌活动可能涉及现场临时用工，但没有公开依据。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；170 周年上海典藏展可作为轻松的品牌话题，不宜当作上海贸易公司的经营新闻。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="捷普科技（上海）有限公司">
+<header class="card-head"><div><span class="rank">#11</span><h2>捷普科技（上海）有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>Jabil 投资者新闻 RSS 最新仍为上一期已收录的 Dec 16, 2026 季度业绩稿，其后没有新的新闻稿。捷普中国官网、全球新闻室与上一期保存的页面一致。</p>
+    <p>SEC EDGAR 申报列表本期仍返回 HTTP 403，无法核对。</p>
+    <p class="src">来源：<a href="https://investors.jabil.com/rss/pressrelease.aspx" target="_blank" rel="noopener">Jabil｜投资者新闻 RSS</a>；<a href="https://investors.jabil.com/news/default.aspx" target="_blank" rel="noopener">Jabil｜投资者新闻</a>；<a href="https://www.jabil.com/about-us/news-recognitions-policies/newsroom.html" target="_blank" rel="noopener">Jabil｜全球新闻室</a>；<a href="https://www.jabil.cn/" target="_blank" rel="noopener">捷普中国官网</a></p>
+    <p class="src">无法读取：<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0000898293&amp;type=&amp;dateb=&amp;owner=include&amp;count=20&amp;output=atom" target="_blank" rel="noopener">SEC EDGAR｜Jabil 申报列表（HTTP 403）</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>集团季度业绩发布后没有新的集团新闻稿；没有提及上海主体的信息。</p>
+    <div class="spec"><b>推测（非事实）：</b>集团业绩为合并口径，不能据此推断上海团队的招聘或人员变化。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；仍可以集团 FY27 第一季度业绩和全年展望上调为背景话题，开放式了解上海团队在新财年的业务重点和人才计划，引用时注明是集团 Jabil Inc. 口径。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="远景动力技术（江苏）有限公司">
+<header class="card-head"><div><span class="rank">#12</span><h2>远景动力技术（江苏）有限公司</h2></div><span class="kind">已检索未发现相关新增（含近七日补充）；AESC 官网新闻无法读取</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>远景集团新闻数据接口本期可读，最新一条为 2026-12-16 10:35《中信远景机构间REITs在上交所上市，构建资产证券化新平台》。上一期保存的接口数据最新为 2026-11-13，说明此前接口未返回 12 月条目，该事项往期日报未收录。</p>
+    <p>补充（近七日，往期未收录）：12 月 16 日，“中信证券-远景能源新能源持有型不动产资产支持专项计划（碳中和）”在上海证券交易所上市，由中信证券担任计划管理人，首发项目为陕西榆林佳县 100MW 风电，发行份额 2.28 亿元。证券日报 12-17 18:56 亦有报道，主体写作“远景能源”。属远景能源／集团层面的资产证券化事项，未点名远景动力技术（江苏）有限公司，沿用上一期对补充事项的处理，不计入新增。接口中 12-14 柬埔寨储能条目上一期已作补充记录。</p>
+    <p>待核补充：招标标讯站转载《远景动力储能集成系统及配套设施建设项目设计服务竞争性磋商邀请函》，标注来源宜昌高新区管委会，日期 2026-12-18 16:55，采购人为宜昌产投建设投资有限公司，内容为将综合保税区 A3 号仓库改造为生产车间并新建 2 万平方米堆场，响应文件截止 2026-12-29 09:00。这是地方平台公司的设计服务采购，不是远景官方发布，也未点名江苏法人，不计入新增。</p>
+    <p>AESC 官网首页和新闻页本期仍返回前端空壳，官方新闻列表无法读取，不能写成“暂无新闻”。</p>
+    <p class="src">来源：<a href="https://www.envisioncn.com/cn/pagenews.json?page=1" target="_blank" rel="noopener">远景集团｜新闻数据接口</a>；<a href="https://www.envisioncn.com/cn/newsitem/6b249c0358a6f10030035af3.html" target="_blank" rel="noopener">远景集团｜中信远景机构间REITs在上交所上市（2026-12-16，补充）</a></p>
+    <p class="src">无法读取：<a href="https://www.aesc-group.com/cn/news" target="_blank" rel="noopener">AESC 官网｜新闻页（前端空壳）</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有点名江苏法人的新官方信息；REITs 上市和宜昌项目为集团层面或第三方采购信息。AESC 官网新闻无法读取。</p>
+    <div class="spec"><b>推测（非事实）：</b>集团层面的融资或项目采购不代表江苏法人用工变化，不能据此推断招聘。</div>
+    <p><b>跟进切入点：</b>本期没有直接由头；如宜昌项目后续有远景官方信息，可再评估是否作为了解新基地团队配置的话题，引用前需核实主体。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="上海皓元医药股份有限公司">
+<header class="card-head"><div><span class="rank">#13</span><h2>上海皓元医药股份有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>东方财富公告接口和新浪财经公告列表的公告条目与上一期一致，最新仍为往期已收录的 12-11/12-12 授信担保、关联交易预计、募集资金现金管理及 12-29 临时股东会通知。皓元中文官网与上一期保存的页面一致。爱股网董秘问答页最新仍为 2026-12-15 的回复，没有新回复。</p>
+    <p>日程提醒：2026 年第二次临时股东会定于 2026-12-29 召开，尚未到；不是新公告。</p>
+    <p class="src">来源：<a href="https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&amp;page_size=20&amp;page_index=1&amp;ann_type=A&amp;client_source=web&amp;stock_list=688131" target="_blank" rel="noopener">东方财富｜皓元医药公告接口</a>；<a href="https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/688131.phtml" target="_blank" rel="noopener">新浪财经｜皓元医药公告列表</a>；<a href="https://www.chemexpress.com.cn/" target="_blank" rel="noopener">皓元医药中文官网</a>；<a href="https://www.igu888.com/stockask/688131.html" target="_blank" rel="noopener">爱股网｜皓元医药董秘问答</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有新公告，没有招聘或组织信息。</p>
+    <div class="spec"><b>推测（非事实）：</b>没有新依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；12-29 临时股东会结果可后续留意。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="宁波华翔电子股份有限公司">
+<header class="card-head"><div><span class="rank">#14</span><h2>宁波华翔电子股份有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>东方财富公告接口和新浪财经公告列表的公告条目与上一期一致，最新仍为 2026-11-24《2026年11月24日投资者关系活动记录表》。爱股网董秘问答页最新仍为 2026-12-16 的回复，没有新回复。宁波华翔官网仍为前端脚本页面，无法直接读取新闻。</p>
+    <p class="src">来源：<a href="https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&amp;page_size=20&amp;page_index=1&amp;ann_type=A&amp;client_source=web&amp;stock_list=002048" target="_blank" rel="noopener">东方财富｜宁波华翔公告接口</a>；<a href="https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/002048.phtml" target="_blank" rel="noopener">新浪财经｜宁波华翔公告列表</a>；<a href="https://www.igu888.com/stockask/002048.html" target="_blank" rel="noopener">爱股网｜宁波华翔董秘问答</a>；<a href="https://www.nbhx.com.cn/" target="_blank" rel="noopener">宁波华翔官网（前端脚本页面）</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有新公告，也没有新的董秘互动回复。</p>
+    <div class="spec"><b>推测（非事实）：</b>没有依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；可继续围绕已收录的机器人和 PEEK 业务进展交流。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="上海至纯洁净系统科技股份有限公司">
+<header class="card-head"><div><span class="rank">#15</span><h2>上海至纯洁净系统科技股份有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>东方财富公告接口和新浪财经公告列表没有新公告，最新仍为上一期收录的 12-17 担保公告。至纯官网集团新闻页和行业新闻页本期可见条目与上一期一致。</p>
+    <p>已排除：证券时报 12-18 14:52 报道至纯科技午后涨停，属市场行情。</p>
+    <p class="src">来源：<a href="https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&amp;page_size=20&amp;page_index=1&amp;ann_type=A&amp;client_source=web&amp;stock_list=603690" target="_blank" rel="noopener">东方财富｜至纯科技公告接口</a>；<a href="https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/603690.phtml" target="_blank" rel="noopener">新浪财经｜至纯科技公告列表</a>；<a href="https://www.pncs.cn/news/group-news/index.html" target="_blank" rel="noopener">至纯科技官网｜集团新闻</a>；<a href="https://www.pncs.cn/news/industry-news/index.html" target="_blank" rel="noopener">至纯科技官网｜行业新闻</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有新公告。</p>
+    <div class="spec"><b>推测（非事实）：</b>股价波动不代表经营或人员变化。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；可沿用此前的订单口径询问交付团队和现场服务人员配置。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="上海鹰角网络科技有限公司">
+<header class="card-head"><div><span class="rank">#16</span><h2>上海鹰角网络科技有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>《明日方舟》官网情报列表与上一期保存的页面一致；《明日方舟：终末地》官网公告列表本期首次请求返回 HTTP 522，重试成功，与上一期一致。鹰角官网首页仍为前端空壳。</p>
+    <p>已排除：游戏大观 12-18 发布《鹰角党委书记董骁:《明日方舟:终末地》如何科技赋能国风之美？》，为董骁 12-17 在中国游戏产业年会分论坛的分享实录，属高管公开演讲，不涉及经营、组织或人事变化。</p>
+    <p>跟踪：鹰角网络诉康某侵害商业秘密纠纷案 12-15 开庭后，本期仍未见庭审经过或裁判的公开报道。诉讼话题不宜主动作为沟通由头。</p>
+    <p class="src">来源：<a href="https://endfield.hypergryph.com/news" target="_blank" rel="noopener">《明日方舟：终末地》官网｜公告</a>；<a href="https://ak.hypergryph.com/news" target="_blank" rel="noopener">《明日方舟》官网｜情报</a>；<a href="http://www.gamelook.com.cn/2026/12/608896/" target="_blank" rel="noopener">游戏大观｜董骁年会分享实录（2026-12-18，已排除）</a>；<a href="https://www.hypergryph.com/" target="_blank" rel="noopener">鹰角网络官网（前端空壳）</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有公司层面的新经营或人事信息；开庭后仍未见公开报道。</p>
+    <div class="spec"><b>推测（非事实）：</b>无 HR 相关推测依据。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；诉讼话题不宜主动作为沟通由头。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+<article class="card" data-name="中银金融科技有限公司">
+<header class="card-head"><div><span class="rank">#17</span><h2>中银金融科技有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+    <p>中银金融科技官网“集团动态”栏目的页面数据文件本期与上一期保存的文件完全一致，没有新的动态条目。</p>
+    <p>金融招标网的中银金融科技招中标列表与上一期一致，最新仍为 2026-11-30《2027年-2029年综合客服外包采购项目（第二次）招标公告》；中标公告列表中与中银金融科技相关的条目与上一期一致。综合客服外包项目仍未见结果公告。</p>
+    <p class="src">来源：<a href="https://www.fintechboc.com/jtdt23432432423423527878" target="_blank" rel="noopener">中银金融科技官网｜集团动态栏目</a>；<a href="https://www.jinrongzhaobiao.com/qiye/zyjrkjyxgs" target="_blank" rel="noopener">金融招标网｜中银金融科技有限公司招中标信息</a>；<a href="https://www.jinrongzhaobiao.com/qiye/zyjrkjyxgs/2/" target="_blank" rel="noopener">金融招标网｜中银金融科技有限公司中标公告</a></p>
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+    <p><b>事实：</b>没有新的公司动态；客服外包项目仍未见结果公告。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新依据。</div>
+    <p><b>跟进切入点：</b>本期没有新由头；继续跟踪客服外包项目结果公告，不要把其他中银主体的采购说成中银金科的项目。</p>
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+</section>
+
+<section class="footer">
+  <p>本日报仅基于公开来源整理，供内部客户经营参考，不构成对客户关系、招聘需求或商业决策的断言。事实与推测已分开表述；集团、子公司或其他主体动态不得自动写成名单法律主体新闻。本次未采集职位渠道，故不填写岗位增减。</p>
+  <p>采集窗口：2026-12-18 上午约 10:12（北京时间，上一期采集结束）至 2026-12-19 上午（10:14 开始采集，补充核查约 10:24 结束）。本地历史日报目录 /workspace/client-daily-intel-reports/ 中 11-26 至 12-18 的日报文件存在。本期仅在本地生成文件，未修改仓库、未对外发送消息。</p>
+  <p>本地文件：/workspace/client-daily-intel-reports/2026-12-19-客户每日情报.html</p>
+</section>
+</main>
+<script>
+document.getElementById("q").addEventListener("input", function() {
+  const k = this.value.trim();
+  document.querySelectorAll(".card").forEach(function(c) {
+    c.style.display = !k || (c.getAttribute("data-name") || "").indexOf(k) >= 0 ? "" : "none";
+  });
+});
+</script>
+</body>
+</html>
