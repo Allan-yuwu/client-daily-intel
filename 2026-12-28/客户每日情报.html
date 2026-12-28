@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户每日情报｜2026-12-28</title>
+<style>
+:root{--bg:#eeefeb;--paper:#fff;--ink:#17231f;--sub:#667085;--line:#d9dfdc;--green:#087f5b;--blue:#2563eb;--amber:#b54708;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(1580px,calc(100% - 36px));margin:auto;padding:20px 0 56px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;padding:26px 28px;border-radius:18px;background:linear-gradient(128deg,#102b25,#205044);color:#f8f5ed;box-shadow:0 24px 60px rgba(16,43,37,.2)}
+.kicker{margin:0 0 6px;color:#a8dcc3;font-size:11px;font-weight:800;letter-spacing:.16em}
+.hero h1{margin:0;font-size:32px}
+.hero p{margin:8px 0 0;color:#d9e8e0}
+.summary{display:grid;grid-template-columns:repeat(5,110px);gap:8px}
+.metric{padding:13px 12px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff14}
+.metric strong{display:block;font-size:23px;color:#fff}
+.metric span{font-size:11px;color:#d9e8e0}
+.brief,.toolbar,.footer,.panel{margin:16px 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#ffffffc9}
+.brief{display:flex;gap:18px;align-items:flex-start}
+.brief-label{color:#0a6d52;font-size:11px;font-weight:850;letter-spacing:.12em;flex:0 0 92px;padding-top:3px}
+.brief p{margin:0 0 8px;color:#3f514a;font-size:13px}
+.brief p:last-child{margin-bottom:0}
+.toolbar{position:sticky;top:10px;z-index:2}
+.search{width:100%;height:38px;border:1px solid #d5ddd9;border-radius:10px;padding:0 12px;font:inherit}
+.cov{width:100%;border-collapse:collapse;font-size:13px}
+.cov th,.cov td{padding:8px 10px;border-bottom:1px solid #e7ece9;text-align:left;vertical-align:top}
+.cov th{font-size:11px;color:#667085;font-weight:700;background:#f7f9f8}
+.cov tr:last-child td{border-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden;box-shadow:0 12px 32px rgba(30,50,43,.055)}
+.card-head{display:flex;justify-content:space-between;gap:10px;padding:19px 20px;border-bottom:1px solid var(--line);align-items:flex-start}
+.rank{display:inline-flex;padding:1px 7px;border-radius:7px;background:#e3f0ea;color:#0a6d52;font-size:12px;font-weight:800}
+.card h2{margin:4px 0 0;font-size:17px}
+.kind{font-size:10px;color:#6c7973}
+.section{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:16px 20px;border-bottom:1px solid #eef1f4}
+.section:last-child{border-bottom:0}
+.section-title{font-size:12px;font-weight:800;color:#43534c}
+.section-title i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--blue)}
+.hr i{background:var(--amber)}
+.jobs i{background:var(--green)}
+.content{font-size:13px;color:#344054}
+.content p{margin:0 0 10px}
+.content p:last-child{margin-bottom:0}
+.none{color:#98a2b3}
+.item{margin:0 0 14px;padding-bottom:12px;border-bottom:1px dashed #edf0f3}
+.item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.item h3{margin:0 0 6px;font-size:14px;font-weight:700;color:#17231f}
+.meta{margin:0 0 6px;color:#667085;font-size:12px}
+.tag{display:inline-flex;align-items:center;margin:0 6px 4px 0;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700}
+.tag-entity{background:#dcfae6;color:#067647}
+.tag-group{background:#e0eaff;color:#1d4ed8}
+.tag-sub{background:#f2f4f7;color:#475467}
+.tag-supp{background:#fffaeb;color:#b54708}
+.tag-caveat{background:#fee4e2;color:#b42318}
+.src{font-size:12px}
+.src a{color:#2563eb;text-decoration:none;word-break:break-all}
+.src a:hover{text-decoration:underline}
+.note{margin-top:4px!important;color:#667085;font-size:12px}
+.spec{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px;color:#7a4d0a}
+.status{display:inline-flex;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.ok{background:#dcfae6;color:#067647}
+.failed{background:#fef0c7;color:#93370d}
+.none-st{background:#f2f4f7;color:#667085}
+.footer{font-size:12px;color:var(--sub)}
+.footer p{margin:0 0 6px}
+.footer p:last-child{margin:0}
+h2.block{margin:20px 0 0;font-size:16px}
+@media(max-width:980px){.hero,.grid{grid-template-columns:1fr}.summary{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:620px){.wrap{width:calc(100% - 16px)}.hero{padding:19px}.summary{grid-template-columns:1fr 1fr}.section{grid-template-columns:1fr}.brief{flex-direction:column;gap:8px}}
+@media print{body{background:#fff}.wrap{width:auto;margin:0;padding:0}.toolbar,.search{display:none!important}.hero{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.grid{grid-template-columns:1fr}.card,.panel,.brief,.footer{break-inside:avoid;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">CLIENT DAILY INTELLIGENCE · V3</p>
+      <h1>客户每日情报｜2026-12-28</h1>
+      <p>采集时点：2026-12-28 上午（北京时间）。对照上一期本地日报 2026-12-27，并回溯核对 2026-12-21 至 12-27 各期。采集窗口为 2026-12-27 约 10:23 上一期采集结束之后，至 2026-12-28 上午（北京时间）；窗口前近 7 日发布但往期日报未收录的重要事项列为“补录”并注明原始发布日期。今日为星期一。本次未采集职位渠道数据。</p>
+    </div>
+    <div class="summary">
+      <div class="metric"><strong>17</strong><span>覆盖客户</span></div>
+      <div class="metric"><strong>1</strong><span>发现新增</span></div>
+      <div class="metric"><strong>16</strong><span>未发现相关新增</span></div>
+      <div class="metric"><strong>0</strong><span>整体采集失败</span></div>
+      <div class="metric"><strong>—</strong><span>职位渠道未采集</span></div>
+    </div>
+  </header>
+
+<section class="brief">
+  <div class="brief-label">今日要点</div>
+  <div>
+    <p><b>结论先行：</b>本期 17 家重点客户全部完成公开检索，<b>1 家发现新增</b>（北京三快在线科技有限公司相关，均为美团品牌/业务层面，含补录），<b>16 家已检索未发现相关新增</b>。其中伊顿、中铁建工、博柏利、远景动力（AESC）、中银金融科技存在官网访问失败或受限，宁波华翔官网为脚本页、至纯部分列表页未能打开；这些缺口没有写成“无新闻”。<b>0 家整体采集失败</b>。星期一已核对 4 家 A 股（688012、688131、002048、603690）公告，均无 12-26 之后的新法定公告。</p>
+    <p><b>1. 美团香蕉熊（近 7 日补录·品牌/业务层面）：</b>搜狐转鞭牛士 12-26 17:50 报道，美团推出 24 小时自助健身品牌“香蕉熊”，面向全国招募合伙人，宣传开店预算约 30 万元；报道称经营主体为互诚信息技术（上海）有限公司。往期日报未收录。（来源：<a href="https://www.sohu.com/a/1120226905_115060" target="_blank" rel="noopener">搜狐，2026-12-26 17:50</a>）</p>
+    <p><b>2. 快乐猴顺义首店开业（窗口内发布的确认·事件日期 12-25）：</b>北京顺义官方发布、搜狐 12-27 18:55 转载称，12 月 25 日快乐猴顺义首店在石门聚乐汇开业。12-24 日报只把开业预告作为背景排除，未收录开业本身。（来源：<a href="https://www.sohu.com/a/1120552927_163278" target="_blank" rel="noopener">搜狐，2026-12-27 18:55</a>）</p>
+    <p><b>3. 浣熊食堂滨海首店签约（近 7 日补录）：</b>天津经开区 12-23 09:26 发布，美团浣熊食堂滨海首店签约落地，计划 2027 年上半年开放运营，目前不是开业。（来源：<a href="https://www.teda.gov.cn/contents/14/118865.html" target="_blank" rel="noopener">天津经开区，2026-12-23 09:26</a>）</p>
+    <p>以上三条均未点名名单法律主体北京三快在线科技有限公司，也未披露招聘人数。招聘影响仅为推测，见该客户详情。</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 class="block" style="margin-top:0">17 家客户覆盖表</h2>
+  <table class="cov">
+    <thead>
+      <tr>
+        <th style="width:44px">序号</th>
+        <th style="width:230px">客户主体（固定名单）</th>
+        <th style="width:170px">覆盖状态</th>
+        <th>窗口内要点 / 核对与排重说明</th>
+        <th style="width:210px">核对信源</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>#1</td>
+        <td><b>仲利国际融资租赁有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增</span></td>
+        <td>官网公司新闻最新仍为 2026-12-24 雇主品牌奖。工商时报 12-27 复述的中租-KY 11 月业绩已于 12-11 收录。</td>
+        <td>仲利国际官网、公开检索</td>
+      </tr>
+      <tr>
+        <td>#2</td>
+        <td><b>思爱普（中国）有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增</span></td>
+        <td>SAP 全球新闻 RSS 最新仍为 2026-12-22 Pigment 排他性谈判，12-23 已收录。</td>
+        <td>SAP 全球 RSS、公开检索</td>
+      </tr>
+      <tr>
+        <td>#3</td>
+        <td><b>伊顿（中国）投资有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增；官网采集失败/受限</span></td>
+        <td>公开检索未见可确认新增。中英文官网新闻列表 403，不能写成官网无新闻。</td>
+        <td>公开检索（官网 403）</td>
+      </tr>
+      <tr>
+        <td>#4</td>
+        <td><b>北京三快在线科技有限公司</b></td>
+        <td><span class="status ok">发现新增（含补录，美团品牌/业务层面）</span></td>
+        <td>补录香蕉熊自助健身（12-26 17:50）；窗口内发布的快乐猴顺义首店开业确认（报道 12-27 18:55，事件 12-25）；补录浣熊食堂滨海首店签约（12-23）。均未点名名单法律主体。</td>
+        <td>搜狐/鞭牛士、北京顺义官方发布、天津经开区、美团新闻中心</td>
+      </tr>
+      <tr>
+        <td>#5</td>
+        <td><b>欧加隆（上海）医药科技有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增</span></td>
+        <td>中国官网新闻稿最新仍为 2026-12-11。</td>
+        <td>欧加隆中国官网、公开检索</td>
+      </tr>
+      <tr>
+        <td>#6</td>
+        <td><b>中铁建工集团有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增；官网采集失败/受限</span></td>
+        <td>官网超时。公开检索未见点名中铁建工的窗口内新增。已排除中国铁建 12-27 董事会决议。</td>
+        <td>公开检索（官网超时）</td>
+      </tr>
+      <tr>
+        <td>#7</td>
+        <td><b>中微半导体设备（上海）股份有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增</span></td>
+        <td>688012 最新公告仍为 2026-12-25 限售股上市流通，12-26 至 12-28 上午无新公告。</td>
+        <td>东方财富公告接口</td>
+      </tr>
+      <tr>
+        <td>#8</td>
+        <td><b>希尔顿酒店管理（上海）有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增</span></td>
+        <td>中国资讯中心最新仍为 2026-12-16。潍坊开业转载已于 12-27 收录。益阳希尔顿花园酒店封顶稿未打开原文，不纳入。</td>
+        <td>希尔顿中国资讯中心、公开检索</td>
+      </tr>
+      <tr>
+        <td>#9</td>
+        <td><b>三菱日联银行（中国）有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增</span></td>
+        <td>亚太公告最新仍为 2026-12-04。</td>
+        <td>MUFG 亚太公告、上海页</td>
+      </tr>
+      <tr>
+        <td>#10</td>
+        <td><b>博柏利（上海）贸易有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增；官网采集失败/受限</span></td>
+        <td>Investegate 最新仍为 2026-12-24。集团官网 403。</td>
+        <td>Investegate RNS（官网 403）</td>
+      </tr>
+      <tr>
+        <td>#11</td>
+        <td><b>捷普科技（上海）有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增</span></td>
+        <td>IR RSS 最新仍为 2026-12-16 一季度业绩。</td>
+        <td>Jabil IR RSS</td>
+      </tr>
+      <tr>
+        <td>#12</td>
+        <td><b>远景动力技术（江苏）有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增；官网采集失败/受限</span></td>
+        <td>集团新闻接口最新仍为 2026-12-16。AESC 官网 403。已收录的储能项目综述不重复。</td>
+        <td>远景集团新闻接口（AESC 403）</td>
+      </tr>
+      <tr>
+        <td>#13</td>
+        <td><b>上海皓元医药股份有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增</span></td>
+        <td>688131 最新公告仍为 2026-12-25。12-29 临时股东会为既定日程，不是新公告。</td>
+        <td>东方财富公告接口</td>
+      </tr>
+      <tr>
+        <td>#14</td>
+        <td><b>宁波华翔电子股份有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增；官网采集受限</span></td>
+        <td>002048 最新公告仍为 2026-11-24。官网为脚本页，读不到新闻列表。</td>
+        <td>东方财富公告接口</td>
+      </tr>
+      <tr>
+        <td>#15</td>
+        <td><b>上海至纯洁净系统科技股份有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增；部分官网列表采集受限</span></td>
+        <td>603690 最新公告仍为 2026-12-25 股东质押。部分官网列表超时或 404。</td>
+        <td>东方财富公告接口、官网首页</td>
+      </tr>
+      <tr>
+        <td>#16</td>
+        <td><b>上海鹰角网络科技有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增</span></td>
+        <td>终末地 12-29 前瞻定档已于 12-27 收录，本次无新的后续公告。</td>
+        <td>终末地及明日方舟官网公告</td>
+      </tr>
+      <tr>
+        <td>#17</td>
+        <td><b>中银金融科技有限公司</b></td>
+        <td><span class="status none-st">已检索未发现相关新增；官网采集失败/受限</span></td>
+        <td>官网请求失败。金融招标网最新仍为 2026-12-25，综合客服外包结果仍未公布。</td>
+        <td>金融招标网（官网失败）</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2 class="block">逐家情报详情</h2>
+<article class="card" data-name="仲利国际融资租赁有限公司">
+<header class="card-head"><div><span class="rank">#1</span><h2>仲利国际融资租赁有限公司</h2></div><span class="kind">前十大 · 已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口（2026-12-27 10:23 至 2026-12-28 上午）未发现新增公开动态。</p>
+    <p>官网核对：仲利国际官网公司新闻最新仍为 2026-12-24 的“2026肯耐珂萨星跃奖-最佳雇主品牌卓越企业奖”（12-25 日报已收录）。控股新闻列表无窗口内新稿。</p>
+    <p><b>已排除：</b>工商时报 2026-12-27 03:00《中租 資產品質趨穩》复述中租-KY 11 月自结业绩（前 11 月归母合并税后纯益 190.8 亿新台币），该业绩已于 12-11 日报收录，且发布早于上一期采集结束，属旧闻转述。搜狐所见仲利国际贸易（上海）有限公司开庭排期，主体是关联子公司而非名单主体，且未打开原文，不计入。</p>
+    <p class="src">来源：<a href="https://www.chailease.com.cn/company-news" target="_blank" rel="noopener">仲利国际官网｜公司新闻</a>；<a href="https://www.chailease.com.cn/holdings-news" target="_blank" rel="noopener">仲利国际官网｜控股新闻</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>名单主体官网无窗口内新稿；母公司 11 月自结业绩为既有披露。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>维持既往节奏，后续沟通可沿用 12-24 雇主品牌获奖，了解 2027 年租赁一线与风控团队规划。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="思爱普（中国）有限公司">
+<header class="card-head"><div><span class="rank">#2</span><h2>思爱普（中国）有限公司</h2></div><span class="kind">前十大 · 已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。</p>
+    <p>官网核对：SAP 全球新闻中心 RSS 最新仍为 2026-12-22 与 Pigment 进入排他性收购谈判（12-23 日报已收录）。</p>
+    <p class="src">来源：<a href="https://news.sap.com/feed/" target="_blank" rel="noopener">SAP News Center｜RSS</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>本窗口无新增中国区业务或管理层公开披露。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>继续跟踪 12-30 SAP 商业 AI 与 Physical AI 公开课，择机了解中国区 AI 相关人才发展需求。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="伊顿（中国）投资有限公司">
+<header class="card-head"><div><span class="rank">#3</span><h2>伊顿（中国）投资有限公司</h2></div><span class="kind">已检索未发现相关新增；官网采集失败/受限</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">公开检索未发现可确认的窗口内相关新增；官网新闻页返回 403，未能核对官网最新稿件，不能据此认定官网无新闻。</p>
+    <p><b>采集缺口：</b>伊顿中国新闻稿列表与全球新闻稿列表返回 HTTP 403 Access Denied。</p>
+    <p><b>已排除：</b>检索再次出现 IDCC 2026 伊顿电源专场相关稿，属更早活动报道，不作为本期新增。同名“依顿电子”不是伊顿。</p>
+    <p class="src">官网受限页：<a href="https://www.eaton.com.cn/cn/zh-cn/company/news-insights/news-releases.html" target="_blank" rel="noopener">伊顿中国官网｜新闻稿列表</a>；<a href="https://www.eaton.com/us/en-us/company/news-insights/news-releases.html" target="_blank" rel="noopener">伊顿全球官网｜新闻稿列表</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>公开检索无新增中国区业务或人事信息；官网存在 403 采集缺口。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>不就旧闻主动联系；如后续沟通，可了解数据中心配电与电气业务的 2027 年工程技术岗位节奏。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="北京三快在线科技有限公司">
+<header class="card-head"><div><span class="rank">#4</span><h2>北京三快在线科技有限公司</h2></div><span class="kind">前十大 · 发现新增（含补录，美团品牌/业务层面）</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <div class="item"><h3>美团推出 24 小时自助健身品牌“香蕉熊”，面向全国招募合伙人</h3>
+<p class="meta"><span class="tag tag-group">美团品牌/业务层面 · 经营主体互诚信息技术（上海）有限公司</span><span class="tag tag-entity">近 7 日补录</span></p>
+<p class="meta">发布日期：搜狐转鞭牛士 2026-12-26 17:50｜事件日期：2026-12-26（报道称“12月26日消息”）</p>
+<p>鞭牛士报道，美团推出 24 小时自助健身品牌“香蕉熊”。小红书账号“香蕉熊自助健身”简介写有“美团旗下”。报道称品牌主打约 200㎡ 社区门店、无人值守，面向全国招募合伙人，宣传开店预算约 30 万元；香蕉熊小程序可查到上海两家门店。工商信息方面，报道称相关主体为互诚信息技术（上海）有限公司，属美团成员企业。稿件未点名名单法律主体北京三快在线科技有限公司，也未披露招聘人数。</p>
+<p>补录理由：该稿发布于上一期采集结束（2026-12-27 10:23）之前，但 12-21 至 12-27 日报均未收录。网易 2026-12-26 23:13 等同题报道已合并，不另计。</p>
+<p class="src">来源：<a href="https://www.sohu.com/a/1120226905_115060" target="_blank" rel="noopener">搜狐｜美团进军线下健身房：香蕉熊来了（2026-12-26 17:50，来源鞭牛士）</a>；<a href="https://www.163.com/dy/article/LF42VU6A0523D6F0.html" target="_blank" rel="noopener">网易订阅｜美团试水200㎡社区自助健身“香蕉熊”（2026-12-26 23:13）</a></p></div>
+
+    <div class="item"><h3>“快乐猴”顺义首店 12 月 25 日开业</h3>
+<p class="meta"><span class="tag tag-group">美团品牌/业务层面 · 社区超市“快乐猴”</span><span class="tag tag-entity">窗口内发布的开业确认 · 标为补录</span></p>
+<p class="meta">发布日期：搜狐转北京顺义官方发布 2026-12-27 18:55｜事件日期：2026-12-25</p>
+<p>北京顺义官方发布稿称，12 月 25 日，美团旗下社区超市品牌“快乐猴”顺义首店在旺泉街道石门聚乐汇购物中心开门迎客，位于地铁 15 号线石门站西南口，营业时间每日 7:30 至 22:00。报道未点名北京三快在线科技有限公司，未披露门店招聘人数。</p>
+<p>说明：12-24 日报曾把新浪财经 12-22《美团旗下“快乐猴”顺义首店12月25日开业》作为开业预告、背景参考排除，未收录开业本身。本次确认稿发布于 12-27 18:55，落在本窗口内，故补录开业事实，不写成 12-27 新开业。</p>
+<p class="src">来源：<a href="https://www.sohu.com/a/1120552927_163278" target="_blank" rel="noopener">搜狐｜出站拐个弯就买菜！“快乐猴”顺义首店开业（2026-12-27 18:55，来源北京顺义官方发布）</a></p></div>
+
+    <div class="item"><h3>美团浣熊食堂滨海首店签约落地天津经开区</h3>
+<p class="meta"><span class="tag tag-group">美团品牌/业务层面 · 浣熊食堂</span><span class="tag tag-entity">近 7 日补录</span></p>
+<p class="meta">发布日期：天津经开区管委会政务平台 2026-12-23 09:26｜事件日期：签约落地，计划 2027 年上半年开放运营</p>
+<p>天津经开区管委会政务平台称，以集中式外卖厨房为基础的美团浣熊食堂滨海首店正式签约落地天津经开区，选址经开区壹街区生活广场，规划 15 个标准化餐饮档口，计划于 2027 年上半年开放运营。目前是签约，不是开业。报道未点名北京三快在线科技有限公司。</p>
+<p class="src">来源：<a href="https://www.teda.gov.cn/contents/14/118865.html" target="_blank" rel="noopener">天津经开区｜美团浣熊食堂滨海首店落地泰达（2026-12-23 09:26）</a></p></div>
+    <p>官网核对：美团新闻中心最新仍为 2026-12-25《美团外卖专项治理不合理打包费》（12-26 日报已收录），无本窗口新的官方新闻稿。</p>
+    <p class="src">来源：<a href="https://www.meituan.com/news" target="_blank" rel="noopener">美团｜新闻中心</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>上述三条均为美团品牌或业务层面的线下业态动态，未点名名单法律主体，也未披露招聘人数。香蕉熊报道提到面向全国招募合伙人；浣熊食堂计划 2027 年上半年运营。</p>
+    <div class="spec"><b>推测（非事实）：</b>社区自助健身、社区超市和集中式外卖厨房若继续铺店，可能带来门店运营、招商和供应链相关岗位，但是否由北京三快在线科技有限公司招聘、规模多大，需向客户核实，不能从报道推断岗位数。</div>
+    <p><b>跟进切入点：</b>可从快乐猴顺义开业和香蕉熊试水切入，询问线下零售与新业态门店在 2027 年的筹开、店长及运营岗位是否有外部招聘或测评需求；浣熊食堂天津项目可作为后续跟踪项，不宜表述为已开业。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="欧加隆（上海）医药科技有限公司">
+<header class="card-head"><div><span class="rank">#5</span><h2>欧加隆（上海）医药科技有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。</p>
+    <p>官网核对：欧加隆中国官网新闻稿最新仍为 2026-12-11 太阳制药完成收购相关内容，往期已覆盖。公开检索未见窗口内点名名单主体的新经营或人事披露。</p>
+    <p class="src">来源：<a href="https://www.organonchina.com.cn/144.html" target="_blank" rel="noopener">欧加隆中国｜新闻稿</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>本窗口无新增中国区组织或人员安排的公开披露。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>继续观察并入太阳制药后的中国区组织安排，待有公开信息再调整沟通重点。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="中铁建工集团有限公司">
+<header class="card-head"><div><span class="rank">#6</span><h2>中铁建工集团有限公司</h2></div><span class="kind">已检索未发现相关新增；官网采集失败/受限</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">公开检索未发现窗口内点名中铁建工集团有限公司的新增经营、中标或人事事项；官网直连失败，不能写成官网确认无新闻。</p>
+    <p><b>采集缺口：</b>中铁建工官网 www.crceg.cn 本次 HTTPS 无响应、HTTP 超时。</p>
+    <p><b>已排除：</b>港交所 2026-12-27 公告主体为中国铁建股份有限公司董事会决议，不是中国中铁旗下的中铁建工集团有限公司。</p>
+    <p class="src">官网：<a href="http://www.crceg.cn/" target="_blank" rel="noopener">中铁建工集团有限公司官网（本次未能打开）</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>可访问公开渠道未见窗口内点名名单主体的新增事项；官网存在访问缺口。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>继续按既有项目节点维护，不把其他工程局或中国铁建的公告当作中铁建工动态。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="中微半导体设备（上海）股份有限公司">
+<header class="card-head"><div><span class="rank">#7</span><h2>中微半导体设备（上海）股份有限公司</h2></div><span class="kind">A股 688012 · 已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。今日为星期一，已核对法定公告。</p>
+    <p>公告核对：东方财富公告接口显示，688012 最新仍为公告日期 2026-12-25 的限售股上市流通公告及核查意见（12-25 日报已收录）。2026-12-26 至 2026-12-28 上午无新公告。</p>
+    <p><b>已排除：</b>财联社 12-27 转载的“我是股东”走进中微，原文为每日经济新闻 2026-12-04；名称相近的“中微半导（688380）”行情稿。</p>
+    <p class="src">来源：<a href="https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&amp;page_size=20&amp;page_index=1&amp;ann_type=A&amp;client_source=web&amp;stock_list=688012" target="_blank" rel="noopener">东方财富｜中微公司公告列表（688012）</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>窗口内无新法定公告，无招聘或组织变动披露。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>可沿用此前机构调研与订单表述，了解研发和工艺岗位的 2027 年招聘节奏，不把行情稿当作经营新闻。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="希尔顿酒店管理（上海）有限公司">
+<header class="card-head"><div><span class="rank">#8</span><h2>希尔顿酒店管理（上海）有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。</p>
+    <p>官网核对：希尔顿中国资讯中心最新仍为 2026-12-16。12-27 出现的潍坊中海希尔顿转载，12-27 日报已收录美通社 2026-12-26 原稿，不重复。</p>
+    <p><b>已排除：</b>正观新闻深坑酒店相关稿，原文发布于 2026-12-17，早于补录起点。</p>
+    <p><b>未纳入：</b>检索摘要出现《主体封顶！益阳希尔顿花园酒店预计明年7月试运营》，未能打开原文核实发布日期和主体，证据不足，不计入新增。</p>
+    <p class="src">来源：<a href="https://news.hilton.com.cn/news/index" target="_blank" rel="noopener">希尔顿中国｜资讯中心</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>本窗口无新的集团或品牌开业官方稿可确认。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>可继续用 12-26 潍坊中海希尔顿开业作为话题，了解新店筹开班底需求。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="三菱日联银行（中国）有限公司">
+<header class="card-head"><div><span class="rank">#9</span><h2>三菱日联银行（中国）有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。</p>
+    <p>官网核对：MUFG 亚太公告页最新仍为 Dec. 4, 2026；上海页未见本窗口新公告。公开检索所见多为集团汇率观点或海外业务，未涉及三菱日联银行（中国）有限公司。</p>
+    <p class="src">来源：<a href="https://www.bk.mufg.jp/global/globalnetwork/asiapacific/anncts/index.html" target="_blank" rel="noopener">MUFG｜亚太公告</a>；<a href="https://www.bk.mufg.jp/global/globalnetwork/asiaoceania/shanghai.html" target="_blank" rel="noopener">MUFG｜上海</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>名单主体及可访问官网无新公告。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>按常规外资银行维护节奏跟进，关注年初岗位规划窗口。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="博柏利（上海）贸易有限公司">
+<header class="card-head"><div><span class="rank">#10</span><h2>博柏利（上海）贸易有限公司</h2></div><span class="kind">已检索未发现相关新增；官网采集失败/受限</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">监管披露及公开检索未发现窗口内相关新增；集团官网新闻页返回 403，未能直接核对官网，不能写成官网确认无新闻。</p>
+    <p>监管核对：Investegate RNS（BRBY）最新仍为 2026-12-24 的例行持股披露。</p>
+    <p><b>已排除：</b>Frasers Group 增持相关披露，监管文件日期为 2026-12-21，属集团股东权益披露；12-26 上观关于国际品牌加码上海的报道，属 170 周年上海展延续。</p>
+    <p class="src">来源：<a href="https://www.investegate.co.uk/company/BRBY" target="_blank" rel="noopener">Investegate｜Burberry Group（BRBY）RNS</a>；<a href="https://www.burberryplc.com/news" target="_blank" rel="noopener">Burberry PLC｜News（403）</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>无点名上海贸易公司的经营或人事新增；集团官网存在 403 缺口。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>可关注 170 周年活动后的零售与品牌团队动态，择机沟通门店人才需求。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="捷普科技（上海）有限公司">
+<header class="card-head"><div><span class="rank">#11</span><h2>捷普科技（上海）有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。</p>
+    <p>官网核对：Jabil IR 新闻稿 RSS 最新仍为 2026-12-16 第一季度业绩稿。捷普中国官网将该财报卡片标为 2026 年 12 月 24 日，链接仍指向同一篇 12-16 稿，不重复计入。</p>
+    <p class="src">来源：<a href="https://investors.jabil.com/rss/pressrelease.aspx" target="_blank" rel="noopener">Jabil IR｜新闻稿 RSS</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>无新集团新闻稿，无点名上海主体的信息。</p>
+    <div class="spec"><b>推测（非事实）：</b>集团财报口径不能推断上海团队招聘变化。</div>
+    <p><b>跟进切入点：</b>可沿用 FY27 一季度业绩与 AI 业务上修，了解上海工厂及职能岗位的年度招聘计划。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="远景动力技术（江苏）有限公司">
+<header class="card-head"><div><span class="rank">#12</span><h2>远景动力技术（江苏）有限公司</h2></div><span class="kind">已检索未发现相关新增；官网采集失败/受限</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">公开检索未发现窗口内可确认的新增；AESC 官网新闻页返回 403，不能写成官网确认无新闻。</p>
+    <p>集团核对：远景科技集团新闻接口最新仍为 2026-12-16 中信远景机构间 REITs 稿。该口径是集团层面，不自动归因名单主体。</p>
+    <p><b>已排除：</b>预见能源 2026-12-24 的 700+Ah 并网综述，内容为农安、二连浩特等已收录项目，不补录。</p>
+    <p class="src">来源：<a href="https://www.envisioncn.com/cn/pagenews.json?page=1" target="_blank" rel="noopener">远景科技集团｜新闻接口</a>；<a href="https://www.aesc-group.com/cn/news" target="_blank" rel="noopener">AESC｜新闻（403）</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>可访问集团渠道无窗口内新稿；AESC 官网存在 403 缺口。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>可继续跟踪储能大电芯项目落地后的制造与交付团队需求，并区分远景动力、远景储能与远景科技集团。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="上海皓元医药股份有限公司">
+<header class="card-head"><div><span class="rank">#13</span><h2>上海皓元医药股份有限公司</h2></div><span class="kind">A股 688131 · 已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。今日为星期一，已核对法定公告。</p>
+    <p>公告核对：东方财富公告接口显示，688131 最新仍为公告日期 2026-12-25 的募投项目结项及审计机构签字注册会计师变更（12-25 日报已收录）。其后至 2026-12-28 上午无新公告。</p>
+    <p><b>已排除：</b>东方财富 2026-12-27 19:33 转载的主题前瞻，仅复述既有业务定位，没有新的融资、财报、并购或人事事实。</p>
+    <p><b>日程提醒（非新公告）：</b>2026 年第二次临时股东会定于 2026-12-29 14:00 召开，会议资料已于 12-23 日报收录，结果待会后跟踪。</p>
+    <p class="src">来源：<a href="https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&amp;page_size=20&amp;page_index=1&amp;ann_type=A&amp;client_source=web&amp;stock_list=688131" target="_blank" rel="noopener">东方财富｜皓元医药公告列表（688131）</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>窗口内无新公告，无招聘或组织变动披露。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>可在 12-29 股东会后查看决议，再决定是否跟进研发或生产相关用人话题。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="宁波华翔电子股份有限公司">
+<header class="card-head"><div><span class="rank">#14</span><h2>宁波华翔电子股份有限公司</h2></div><span class="kind">A股 002048 · 已检索未发现相关新增；官网采集受限</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。公告渠道已核对；官网为前端脚本页，无法读取新闻列表。</p>
+    <p>公告核对：东方财富公告接口显示，002048 最新仍为 2026-11-24 投资者关系活动记录表。2026-12 月下旬无新公告。</p>
+    <p><b>已排除：</b>2026-12-24 董秘回复称北美机器人零部件合资“积极向前推进”，未披露阶段、订单或交易，不作为补录。12-26 日报已收录的中证报机器人车间量产报道不重复。华翔股份（603112）不是宁波华翔。</p>
+    <p class="src">来源：<a href="https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&amp;page_size=20&amp;page_index=1&amp;ann_type=A&amp;client_source=web&amp;stock_list=002048" target="_blank" rel="noopener">东方财富｜宁波华翔公告列表（002048）</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>无新公告；董秘回复未披露人员或招聘变化。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>可沿用机器人业务量产话题，了解相关岗位是否进入招聘。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="上海至纯洁净系统科技股份有限公司">
+<header class="card-head"><div><span class="rank">#15</span><h2>上海至纯洁净系统科技股份有限公司</h2></div><span class="kind">A股 603690 · 已检索未发现相关新增；部分官网列表采集受限</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。法定公告已核对；官网部分列表页未能打开。</p>
+    <p>公告核对：东方财富公告接口显示，603690 最新仍为公告日期 2026-12-25 的股东部分股份质押公告（12-25 日报已收录）。其后至 2026-12-28 上午无新公告。官网首页可见新闻仍为 2025 年旧稿。</p>
+    <p><b>采集缺口：</b>集团新闻列表超时或返回 404，公司公告页超时。列表页失败不等于官网确认无新闻。</p>
+    <p class="src">来源：<a href="https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&amp;page_size=20&amp;page_index=1&amp;ann_type=A&amp;client_source=web&amp;stock_list=603690" target="_blank" rel="noopener">东方财富｜至纯科技公告列表（603690）</a>；<a href="https://www.pncs.cn/" target="_blank" rel="noopener">至纯科技官网首页</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>无新公告。既有股东质押属股东层面，且已收录。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>维持常规维护，待有新的订单或组织披露再调整话题。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="上海鹰角网络科技有限公司">
+<header class="card-head"><div><span class="rank">#16</span><h2>上海鹰角网络科技有限公司</h2></div><span class="kind">已检索未发现相关新增</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">本采集窗口未发现新增公开动态。</p>
+    <p>产品站核对：《明日方舟：终末地》官网公告最新仍为 2026-12-22 活动说明。《明日方舟》官网情报最新为 2026-12-24 闪断更新，属游戏运营内容。12-27 日报已收录“终末地周年庆典及 2.0 版本前瞻特别节目定档 12 月 29 日 19:30”，本次仅见继续预热，没有新的后续公告，不重复。</p>
+    <p><b>采集缺口：</b>鹰角官网首页为前端空壳，无法读取公司新闻。</p>
+    <p><b>已排除：</b>TapTap 社区关于游戏内活动的讨论，不是公司经营公告。网易号 2026-12-19 徐汇游戏企业稿早于补录起点。</p>
+    <p class="src">来源：<a href="https://endfield.hypergryph.com/news" target="_blank" rel="noopener">明日方舟：终末地｜官网公告</a>；<a href="https://ak.hypergryph.com/news" target="_blank" rel="noopener">明日方舟｜官网情报</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>无公司层面新公告，无招聘或组织信息。</p>
+    <div class="spec"><b>推测（非事实）：</b>前瞻节目临近不构成新增用人信号。</div>
+    <p><b>跟进切入点：</b>可在 12-29 前瞻节目之后，视公开内容再决定是否跟进产品团队话题。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+
+<article class="card" data-name="中银金融科技有限公司">
+<header class="card-head"><div><span class="rank">#17</span><h2>中银金融科技有限公司</h2></div><span class="kind">已检索未发现相关新增；官网采集失败/受限</span></header>
+  <div class="section"><div class="section-title"><i></i>公司资讯</div><div class="content">
+
+    <p class="none">公开检索及招标列表未发现窗口内可确认属于名单主体的新增；官网页面请求失败，不能写成官网确认无新闻。</p>
+    <p><b>采集缺口：</b>www.bocft.com 页面请求失败。</p>
+    <p>招标核对：金融招标网中银金融科技有限公司页最新列表日期仍为 2026-12-25。2027-2029 综合客服外包采购项目仍未见结果公告。12-25 维保结果公告的采购人仍脱敏，不能确认就是名单主体，继续不计入。</p>
+    <p><b>已排除：</b>移动支付网 2026-12-28 一周观察未点名中银金融科技有限公司。中国银行分行、中银证券、中银基金、中银消费金融等不是名单主体。</p>
+    <p class="src">来源：<a href="https://www.jinrongzhaobiao.com/qiye/zyjrkjyxgs" target="_blank" rel="noopener">金融招标网｜中银金融科技有限公司</a></p>
+
+  </div></div>
+  <div class="section hr"><div class="section-title"><i></i>HR与跟进</div><div class="content">
+
+    <p><b>事实：</b>无新的名单主体动态；综合客服外包项目结果仍未公布；官网存在访问缺口。</p>
+    <div class="spec"><b>推测（非事实）：</b>无新增依据推断用人变化。</div>
+    <p><b>跟进切入点：</b>继续跟踪 2027-2029 综合客服外包项目定标结果，并在元旦后核实 2027 年研发与测试岗位计划。</p>
+
+  </div></div>
+  <div class="section jobs"><div class="section-title"><i></i>职位变化</div><div class="content"><p class="none">本次未采集职位渠道数据。</p></div></div>
+</article>
+</section>
+<footer class="footer">
+  <p><b>口径说明：</b>本情报由大客户情报员为前程无忧（51job）上海大客户销售团队经理 Allan 自动采编，严格区分名单法律主体、集团母公司与其他关联主体；事实信息与 HR/招聘影响推测分开呈现，仅提供可执行的客户跟进切入点，不代作商业决策。</p>
+  <p><b>本地归档路径：</b><code>/workspace/client-daily-intel-reports/2026-12-28-客户每日情报.html</code>｜<b>生成时间：</b>2026-12-28 上午（UTC+8）</p>
+</footer>
+</main>
+</body>
+</html>
